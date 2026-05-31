@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Booster - FF Edition</title>
+    <style>
+        /* RESET & RETRO SYSTEM FONTS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        :root {
+            --neon-green: #39ff14;
+            --neon-pink: #ff007f;
+            --dark-bg: #0d0211;
+            --panel-bg: #1a052e;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* CONTAINER RESPONSIVO (SIMULA TELA DE CELULAR SE FOR NO PC) */
+        .app-container {
+            width: 100%;
+            max-width: 412px;
+            background: var(--panel-bg);
+            border: 4px double var(--neon-green);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* HEADER RETRO */
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--neon-pink);
+            padding-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            color: var(--neon-green);
+        }
+
+        /* STATUS BOARD */
+        .status-board {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-green);
+            padding: 10px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .status-line span {
+            color: #fff;
+        }
+
+        /* SELEÇÃO DE OPÇÕES (SWITCHES RETRO) */
+        .config-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 0, 127, 0.05);
+            border: 1px solid rgba(57, 255, 20, 0.4);
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .option-info label {
+            font-size: 0.95rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .option-info span {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* CHECKBOX ESTILIZADO RETRO */
+        .retro-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--neon-green);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .retro-checkbox:checked {
+            background: var(--neon-green);
+        }
+
+        .retro-checkbox:checked::after {
+            content: 'X';
+            color: var(--dark-bg);
+            font-weight: bold;
+            font-size: 16px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* BOTÃO PRINCIPAL CRT/NEON */
+        .btn-boost {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-boost:activate, .btn-boost:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* CONSOLE DE LOGS */
+        .console-log {
+            background: #000;
+            border: 1px solid var(--neon-green);
+            height: 80px;
+            padding: 8px;
+            font-size: 0.75rem;
+            overflow-y: auto;
+            color: #39ff14;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .log-entry {
+            animation: typing 0.2s steps(30, end);
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>8-BIT BOOSTER</h1>
+            <p>FREE FIRE OPTIMIZER v1.0.2</p>
+        </header>
+
+        <div class="status-board">
+            <div class="status-line">SYS_STATUS: <span id="status-txt" style="color: var(--neon-green);">PRONTO</span></div>
+            <div class="status-line">RAM_LIVRE: <span id="ram-txt">42%</span></div>
+            <div class="status-line">PING_ESTIMADO: <span id="ping-txt">45ms</span></div>
+        </div>
+
+        <div class="config-section">
+            <div class="option-card">
+                <div class="option-info">
+                    <label for="limpar-ram">LIMPAR MEMÓRIA</label>
+                    <span>Fecha apps em segundo plano</span>
+                </div>
+                <input type="checkbox" id="limpar-ram" class="retro-checkbox" checked>
+            </div>
+
+            <div class="option-card">
+                <div class="option-info">
+                    <label for="regedit">REGEDIT MOBILE</label>
+                    <span>Estabiliza sensibilidade e toque</span>
+                </div>
+                <input type="checkbox" id="regedit" class="retro-checkbox">
+            </div>
+
+            <div class="option-card">
+                <div class="option-info">
+                    <label for="otimizar-ping">REDUZIR LAG</label>
+                    <span>Otimiza DNS para resposta rápida</span>
+                </div>
+                <input type="checkbox" id="otimizar-ping" class="retro-checkbox" checked>
+            </div>
+        </div>
+
+        <button class="btn-boost" onclick="iniciarOtimizacao()">INICIAR INJEÇÃO</button>
+
+        <div class="console-log" id="console-id">
+            <div class="log-entry">> Sistema inicializado...</div>
+            <div class="log-entry">> Aguardando comandos do usuário.</div>
+        </div>
+    </div>
+
+    <script>
+        const consoleLog = document.getElementById('console-id');
+        const statusTxt = document.getElementById('status-txt');
+        const ramTxt = document.getElementById('ram-txt');
+        const pingTxt = document.getElementById('ping-txt');
+
+        function adicionarLog(texto) {
+            const novoLog = document.createElement('div');
+            novoLog.className = 'log-entry';
+            novoLog.innerText = `> ${texto}`;
+            consoleLog.appendChild(novoLog);
+            consoleLog.scrollTop = consoleLog.scrollHeight; // Auto-scroll
+        }
+
+        function iniciarOtimizacao() {
+            // Desabilita o botão temporariamente
+            const btn = document.querySelector('.btn-boost');
+            btn.disabled = true;
+            btn.innerText = "OTIMIZANDO...";
+            
+            statusTxt.innerText = "EXECUTANDO...";
+            statusTxt.style.color = "var(--neon-pink)";
+
+            adicionarLog("Iniciando varredura no sistema...");
+
+            setTimeout(() => {
+                if(document.getElementById('limpar-ram').checked) {
+                    adicionarLog("Limpando cache do sistema... +1.2GB Livres.");
+                    ramTxt.innerText = "88%";
+                    ramTxt.style.color = "var(--neon-green)";
+                }
+            }, 1000);
+
+            setTimeout(() => {
+                if(document.getElementById('regedit').checked) {
+                    adicionarLog("Aplicando otimização de eixos (X/Y)...");
+                }
+            }, 2000);
+
+            setTimeout(() => {
+                if(document.getElementById('otimizar-ping').checked) {
+                    adicionarLog("Limpando tabelas DNS... Rede otimizada.");
+                    pingTxt.innerText = "18ms";
+                    pingTxt.style.color = "var(--neon-green)";
+                }
+            }, 3000);
+
+            setTimeout(() => {
+                adicionarLog("SUCESSO! Free Fire pronto para rodar.");
+                statusTxt.innerText = "OTIMIZADO";
+                statusTxt.style.color = "var(--neon-green)";
+                btn.disabled = false;
+                btn.innerText = "INICIAR INJEÇÃO";
+                
+                alert("Otimização concluída com sucesso! Abra o Free Fire.");
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
